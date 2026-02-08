@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Anniversary</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #ffe4ec, #f8c8d8, #f6a5c0);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      max-width: 600px;
+      width: 100%;
+      padding: 32px 28px 36px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before, .card::after {
+      content: "❤";
+      position: absolute;
+      font-size: 80px;
+      color: rgba(255, 105, 180, 0.2);
+    }
+    .card::before { top: -10px; left: -5px; }
+    .card::after { bottom: -30px; right: 0; }
+
+    h1 {
+      font-size: 2.3rem;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      color: #c2185b;
+    }
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 18px;
+      color: #6a1b9a;
+      font-weight: 500;
+    }
+    .photo {
+      margin: 14px auto 18px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid #f48fb1;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+    }
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    p.message {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #444;
+      margin-bottom: 18px;
+    }
+    .date-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #fce4ec;
+      color: #ad1457;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+    .btn-row {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s;
+    }
+    .btn-primary {
+      background: #ec407a;
+      color: white;
+      box-shadow: 0 6px 16px rgba(236, 64, 122, 0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(236, 64, 122, 0.55);
+      background: #d81b60;
+    }
+    .btn-ghost {
+      background: white;
+      color: #d81b60;
+      border: 1px solid #f48fb1;
+    }
+    .btn-ghost:hover {
+      background: #fce4ec;
+    }
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.78rem;
+      color: #777;
+    }
+    .heart {
+      color: #e91e63;
+      animation: beat 1s infinite;
+      display: inline-block;
+    }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.12); }
+      50% { transform: scale(0.96); }
+      75% { transform: scale(1.08); }
+    }
+    @media (max-width: 480px) {
+      .card { padding: 26px 20px 30px; }
+      h1 { font-size: 1.9rem; }
+      .photo { width: 135px; height: 135px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="date-tag">Our Anniversary · 08 February 2026</div>
+    <h1>Happy Anniversary</h1>
+    <h2>To my favorite person in the world</h2>
+
+    <div class="photo">
+      <img src="https://images.pexels.com/photos/1024974/pexels-photo-1024974.jpeg" alt="Us together">
+    </div>
+
+    <p class="message">
+      Every moment with you feels like magic. Thank you for your love, your support,
+      and for making my world more beautiful than I ever imagined.
+      I'm so grateful we chose each other, again and again. <span class="heart">♥</span>
+    </p>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="alert('I love you! 💖')">
+        Tap for a surprise
+      </button>
+      <button class="btn btn-ghost" onclick="playSong()">
+        Play our song
+      </button>
+    </div>
+
+    <div class="footer-note">
+      Built with love, just for you.
+    </div>
+  </div>
+
+  <audio id="song" src=""></audio>
+  <script>
+    function playSong() {
+      const song = document.getElementById('song');
+      if (!song.src) {
+        const url = prompt("Paste a YouTube MP3 / audio URL (or any .mp3 link) of our song:");
+        if (url) song.src = url;
+      }
+      song.play().catch(() => {
+        alert("Your browser blocked autoplay. Tap again after allowing audio.");
+      });
+    }
+  </script>
+</body>
+</html>
